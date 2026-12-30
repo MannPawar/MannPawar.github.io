@@ -1,0 +1,10 @@
+# made by the training scripts
+training/*.pt
+training/*.npy
+training/*.png
+training/*.json
+training/__pycache__/
+island/training/*.pt
+island/training/*.npy
+island/training/*.png
+island/training/__pycache__/

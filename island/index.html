@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-view="surfaces">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The island, Mann Pawar</title>
+<meta name="description" content="Walk an island that exists only inside a neural network Mann Pawar trained, among projects and favorite things.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237d0c14'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23e2e2e2'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://mannpawar.github.io/island/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The island, Mann Pawar">
+<meta property="og:description" content="An island that exists only inside a neural network. Walk through it.">
+<meta property="og:url" content="https://mannpawar.github.io/island/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root { --sky: #d9dcf7; --ink: #231d56; --display: "Instrument Serif", Georgia, serif; }
+:root[data-view="depth"] { --sky: #06051a; --ink: #ffd9a0; }
+:root[data-view="objects"] { --sky: #1d2b64; --ink: #ffffff; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--sky); color: var(--ink); font: 400 18px/1.45 "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; transition: color 300ms ease; }
+body > canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; opacity: 0; transition: opacity 500ms ease; } .ready body > canvas { opacity: 1; } body > canvas:active { cursor: grabbing; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; text-underline-offset: .18em; } [hidden] { display: none !important; }
+.intro { position: fixed; left: clamp(20px, 3.4vw, 52px); top: clamp(20px, 3.4vw, 48px); max-width: 25em; pointer-events: none; transition: opacity 500ms ease; }
+h1 { font: 400 clamp(76px, min(11.5vw, 20vh), 190px)/.82 var(--display); letter-spacing: -.025em; margin-bottom: 18px; white-space: nowrap; }
+.off { opacity: 0; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 0 clamp(20px, 3.4vw, 52px) clamp(18px, 2.4vw, 32px); display: grid; gap: 8px; justify-items: start; pointer-events: none; }
+.bar > * { pointer-events: auto; } .set { display: flex; flex-wrap: wrap; gap: 6px; } .row { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; width: 100%; pointer-events: none; } .row > * { pointer-events: auto; }
+button, .go { font: 600 16px/1.2 "Hanken Grotesk", Arial, sans-serif; padding: 11px 15px; border: 0; background: var(--ink); color: var(--sky); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease, transform 120ms ease; } button:active, .go:active { transform: scale(.97); }
+.soft, [aria-pressed="false"], .here { background: var(--sky); color: var(--ink); } button.soft.here { background: var(--ink); color: var(--sky); }
+@media (hover: hover) { .soft:hover, [aria-pressed="false"]:hover { background: var(--ink); color: var(--sky); } button[data-to]:hover { background: var(--sky); color: var(--ink); } }
+.say { background: var(--sky); padding: 5px 12px; }
+#tag { position: fixed; left: 0; top: 0; background: var(--ink); color: var(--sky); font-weight: 600; font-size: 16px; padding: 5px 10px; pointer-events: none; white-space: nowrap; }
+.card { position: fixed; top: 0; right: 0; width: min(430px, 100%); max-height: 100%; overflow: auto; background: var(--ink); color: var(--sky); padding: clamp(22px, 2.6vw, 38px); transform: translateX(100%); visibility: hidden; transition: transform 420ms cubic-bezier(.23,1,.32,1), visibility 0s 420ms; }
+.card.on { transform: none; visibility: visible; transition: transform 420ms cubic-bezier(.23,1,.32,1); }
+.card h2 { font: 400 clamp(44px, 4.4vw, 64px)/.9 var(--display); letter-spacing: -.02em; } .card p { margin-top: 14px; } .card .lede { font: 400 26px/1.1 var(--display); } .card .verse { font: 400 clamp(25px, 2.3vw, 31px)/1.22 var(--display); } .card .set { margin-top: 20px; } .card button, .card .go { background: var(--sky); color: var(--ink); }
+#inside { position: fixed; left: 0; top: 0; width: 580px; max-width: 100%; max-height: calc(100% - 150px); overflow: auto; background: var(--sky); padding: clamp(18px, 2.4vw, 32px); visibility: hidden; opacity: 0; transition: opacity 250ms ease, visibility 0s 250ms; } #inside.on { visibility: visible; opacity: 1; transition: opacity 250ms ease; }
+#inside h2 { font: 400 clamp(38px, 3.6vw, 54px)/.92 var(--display); letter-spacing: -.02em; } #inside p { margin-top: 10px; font-size: 16px; } #about { min-height: 2.9em; } .pair { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px; align-items: center; } #units { cursor: pointer; touch-action: none; } #inside .set { margin-top: 12px; }
+.plain canvas, .plain .bar { display: none; } .sorry { display: none; } .plain .sorry { display: block; margin-top: 16px; } .plain .intro { pointer-events: auto; }
+@media (max-width: 760px) { body { font-size: 16px; } h1 { font-size: 21vw; margin-bottom: 12px; } button, .go { font-size: 15px; padding: 11px 13px; } .bar { padding-left: 0; padding-right: 0; } .say { font-size: 15px; padding: 2px 20px; } .row { display: contents; } .bar .set { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding: 0 20px; scrollbar-width: none; } .pair { flex-wrap: nowrap; gap: 14px; } #inside { max-height: calc(100% - 118px); } #inside p { font-size: 15px; line-height: 1.35; } .looking .say, .looking #walks, .looking #loves { display: none; } .card { top: auto; bottom: 0; max-height: 62%; transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { *, .card, .card.on, .intro { transition: none !important; } }
+</style>
+<noscript><style>body > canvas, .bar { display: none; } .sorry { display: block; margin-top: 16px; } .intro { pointer-events: auto; }</style></noscript>
+</head>
+<body>
+<canvas tabindex="0" aria-label="An island, imagined live by a neural network. Use the arrow keys or drag to walk."></canvas>
+<header class="intro"><h1>Mann Pawar</h1><p>This island exists only inside a neural network I trained. There is no map and no game engine. Every step you take, it imagines what you would see: my work, and the things I love.</p><p class="sorry">It couldn&rsquo;t load here. You can <a href="../read.html">read about my work</a> instead.</p></header>
+<div class="bar">
+<p class="say" aria-live="polite">Waking the network up.</p>
+<div class="set" id="walks" role="group" aria-label="Walk to a project"><button data-to="scanner">Psychosis</button><button data-to="hive">HIVE MIND</button><button data-to="station">Grant Central Station</button><button data-to="chair">Lackey Clinic</button><button data-to="joystick">Steam</button><button data-to="king">Valorant</button><button data-to="books">Teaching</button><button data-to="lighthouse">About me</button></div>
+<div class="set" id="loves" role="group" aria-label="Walk to something I love"><button class="soft" data-to="blackhole">Physics</button><button class="soft" data-to="poems">A poem</button><button class="soft" data-to="letter" lang="mr">मराठी</button><button class="soft" data-to="stones">Games</button><button class="soft" data-to="gramophone">Music</button></div>
+<div class="row"><div class="set" role="group" aria-label="What the network sees"><button data-view="surfaces" aria-pressed="true">Surfaces</button><button data-view="depth" aria-pressed="false">Depth</button><button data-view="objects" aria-pressed="false">Objects</button></div>
+<div class="set"><a class="go soft" href="../">Portrait</a><button class="soft" id="look" aria-expanded="false" aria-controls="inside">Look inside its memory</button><button class="soft" id="shake">Scramble its memory</button><button class="soft" id="again">Start again</button></div></div>
+</div>
+<section id="inside" aria-label="Inside its memory"><h2>Inside its memory</h2><p id="tally"></p><div class="pair"><canvas id="units" aria-hidden="true"></canvas><div><canvas id="field" aria-hidden="true"></canvas></div></div><p id="about" aria-live="polite"></p><div class="set"><button id="pickPlace">A place unit</button><button id="pickWay">A direction unit</button><button id="pickBusy">The busiest now</button></div></section>
+<aside class="card" aria-live="polite"></aside><div id="tag" hidden></div>
+<script src="dream-weights.js"></script>
+<script src="dream-units.js"></script>
+<script src="dream.js"></script>
+<script src="inside.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
