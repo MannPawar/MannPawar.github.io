@@ -83,11 +83,11 @@
   const disc = (x, y, r, fill) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fillStyle = fill; ctx.fill(); };
   function draw() {
     if (!W) return;
-    const q = Q(), k = q.options.length, small = W < 480, INK = '#7d0c14', PAPER = '#e2e2e2';
+    const q = Q(), k = q.options.length, small = W < 480, INK = '#3a2205', PAPER = '#fff3d6';
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
     // support for each answer swells the dots around it
     const s = small ? 12 : 15, R2 = (Math.min(W, H) * .42) ** 2, spots = q.options.map((_, i) => spot(i));
-    ctx.fillStyle = '#d0a6a9'; ctx.beginPath();
+    ctx.fillStyle = '#f3cb6b'; ctx.beginPath();
     for (let row = 0, y = s / 2; y < H + s; y += s * .866, row++) for (let x = row % 2 ? s : s / 2; x < W + s; x += s) {
       let v = 0; for (let i = 0; i < k; i++) v += share[i] * Math.exp(-((x - spots[i].x) ** 2 + (y - spots[i].y) ** 2) / R2);
       const r = s * Math.min(.5, .07 + .62 * v);
@@ -173,17 +173,17 @@
   let box = null;
   function plot(k, c, now) {
     const w = chart.clientWidth, h = chart.clientHeight; if (!w) return;
-    const small = w < 520, L = 44, R = small ? 14 : 24, T = 14, B = 46, X = i => L + (w - L - R) * i / 14, Y = v => T + (h - T - B) * (1 - v / 100), INK = '#e2e2e2', SOFT = '#dca9ad';
+    const small = w < 520, L = 44, R = small ? 14 : 24, T = 14, B = 46, X = i => L + (w - L - R) * i / 14, Y = v => T + (h - T - B) * (1 - v / 100), INK = '#3a2205', SOFT = '#7d5208';
     box = { L, R, w };
     const line = (v, more) => `<polyline points="${v.map((q, i) => `${X(i).toFixed(1)},${Y(q).toFixed(1)}`).join(' ')}" fill="none" ${more}/>`;
     const say = (x, y, s, more = '') => `<text x="${x}" y="${y}" ${more}>${s}</text>`;
     chart.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    chart.innerHTML = [0, 50, 100].map(v => `<rect x="${L}" y="${Y(v) - .5}" width="${w - L - R}" height="1" fill="#9a3a41"/>` + say(L - 9, Y(v) + 5, v + '%', 'text-anchor="end"')).join('')
+    chart.innerHTML = [0, 50, 100].map(v => `<rect x="${L}" y="${Y(v) - .5}" width="${w - L - R}" height="1" fill="#cf9620"/>` + say(L - 9, Y(v) + 5, v + '%', 'text-anchor="end"')).join('')
       + [0, 4, 8, 14].map(i => say(X(i), h - 24, 10 + 5 * i + '%', `text-anchor="${i === 14 ? 'end' : 'middle'}"`)).join('') + say(L + (w - L - R) / 2, h - 4, 'How often each person’s hunch is right', 'text-anchor="middle"')
-      + `<rect x="${X(now) - 9}" y="${T}" width="18" height="${h - T - B}" fill="#5e0a10"/>`
+      + `<rect x="${X(now) - 9}" y="${T}" width="18" height="${h - T - B}" fill="#d99d22"/>`
       + line(c.swarm.map((_, i) => 10 + 5 * i), `stroke="${SOFT}" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"`)
       + line(c.swarm, `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`)
-      + c.vote.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${i === now ? 7 : 5}" fill="#7d0c14" stroke="#ffffff" stroke-width="2"/>`).join('');
+      + c.vote.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v)}" r="${i === now ? 7 : 5}" fill="#fff3d6" stroke="${INK}" stroke-width="2"/>`).join('');
   }
   function know(v) {
     v = Math.min(80, Math.max(10, Math.round(v / 5) * 5)) / 100;
