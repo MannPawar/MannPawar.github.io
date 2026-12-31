@@ -1,7 +1,7 @@
-@property --wine { syntax: "<color>"; inherits: true; initial-value: #7d0c14; }
-:root { transition: --wine 420ms ease; color-scheme: light; --pale: #e2e2e2; --wine: #7d0c14; --display: "Instrument Serif", Georgia, serif;
+@property --wine { syntax: "<color>"; inherits: true; initial-value: #7d1d18; }
+:root { transition: --wine 420ms ease; color-scheme: light; --pale: #e6e0d6; --wine: #7d1d18; --display: "Instrument Serif", Georgia, serif;
   /* the swarm's tokens, shared with read.html */
-  --bg: #e2e2e2; --ink: #7d0c14; --accent: #7d0c14; --accent-ink: #e2e2e2; --field: #7d0c14; --field-ink: #e2e2e2; --field-2: #6a0a11; --text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --bg: #e6e0d6; --ink: #7d1d18; --accent: #7d1d18; --accent-ink: #e6e0d6; --field: #7d1d18; --field-ink: #e6e0d6; --field-2: #560b09; --text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); --step-head: clamp(2.75rem, 1.6rem + 3.6vw, 5rem); --m: clamp(20px, 2.4vw, 40px); --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--pale); color: var(--wine); font: 400 18px/1.45 "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; }

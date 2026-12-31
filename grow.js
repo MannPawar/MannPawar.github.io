@@ -13,14 +13,14 @@ const WORK = {
 };
 // Each project's own colors, taken from its subject: the field, the words on it, the dots, and the shade the portrait takes when its name is pointed at.
 const HUE = {
-  psychosis: ['#7d0c14', '#f0e4e4', '#d9b8ba', '#7d0c14'], // the site's own wine
-  grant: ['#0e4a39', '#e6f0e2', '#a9cda8', '#0e5a44'],     // banknote green
-  hive: ['#f2b632', '#3a2205', '#c67d0c', '#9a5a00'],      // honey
-  lackey: ['#cfe1e6', '#123c50', '#7fb0c0', '#1d6480'],    // gauze and clinic blue
-  steam: ['#17273f', '#e4ecf5', '#86a9cc', '#234a7c'],     // night, with steam
-  teaching: ['#a03f26', '#fdeee6', '#dd9a80', '#a03f26'],  // campus brick
-  valorant: ['#211d1b', '#f1ebdd', '#cfc5b0', '#211d1b'],  // a chessboard
-  about: ['#0b5560', '#e6f4f2', '#8ec9c4', '#0b6470'],     // the sea at Mumbai
+  psychosis: ['#7d1d18', '#e6e0d6', '#c79588', '#7d1d18'], // the site's own wine
+  grant: ['#37492d', '#e6e0d6', '#a6a46e', '#37492d'],     // banknote green
+  hive: ['#dea32b', '#2c0801', '#b2620d', '#7e3d06'],      // honey
+  lackey: ['#b5bfbd', '#081a3d', '#6a8692', '#294a69'],    // gauze and clinic blue
+  steam: ['#172e4a', '#e6e0d6', '#788f9d', '#172e4a'],     // night, with steam
+  teaching: ['#9a3715', '#e6e0d6', '#ce8958', '#9a3715'],  // campus brick
+  valorant: ['#3a251a', '#e6e0d6', '#d0be94', '#3a251a'],  // a chessboard
+  about: ['#304e5b', '#e6e0d6', '#8e9f93', '#304e5b'],     // the sea at Mumbai
 }, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const MORE = { psychosis: 'psychosis', grant: 'grant-central', hive: 'hive', lackey: 'lackey', steam: 'steam', teaching: 'teaching', valorant: 'valorant', about: 'about' }, ISLE = { psychosis: 'scanner', grant: 'station', hive: 'hive', lackey: 'chair', steam: 'joystick', teaching: 'books', valorant: 'king', about: 'lighthouse' }, OLDER = ['research', 'grant-central', 'work', 'contact']; // sections that used to be on this page
 if (OLDER.includes(location.hash.slice(1))) location.replace('read.html' + location.hash);
@@ -141,7 +141,7 @@ function frame(t) {
   if (flood.r < Math.hypot(W, Hh)) { const age = (n - face.born) / 1000, idle = n - Math.max(face.touched, face.born) > 14000; const since = n - face.touched; run(face, age < .9 || at || since < 500 ? 0 : since < 6000 && face.ticks > 150 ? 5 : idle ? (calm ? 0 : 12) : face.ticks < 40 ? 12 + face.ticks * .5 : 34, dt); }
   if (weave && flood.r > 0) { const idle = n - Math.max(weave.touched, weave.born) > 12000; weave.front[2] += dt * 48; run(weave, at || n - weave.touched < 400 ? 0 : idle ? (calm ? 0 : 10) : n - weave.touched < 5000 ? 24 : 44, dt); } else if (weave && !open) { weave.free(); weave = null; }
   bits = bits.filter(b => { b.vy += 1500 * dt; b.x += b.vx * dt; b.y += b.vy * dt; return b.y < Hh + 20; }); if (t > checkAt) { checkAt = t + 700; tend(); }
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.886, .886, .886, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); const c = HUE[was || 'psychosis'], ground = rgb(c[0]), dot = rgb(c[2]); if (tone !== toneTo) { tone = tone.map((v, i) => v + (toneTo[i] - v) * (1 - Math.exp(-dt * 7))); if (tone.every((v, i) => Math.abs(v - toneTo[i]) < .002)) tone = toneTo; } const f = [flood.x * dpr, flood.y * dpr, flood.r * dpr];
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0.9020, 0.8784, 0.8392, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); const c = HUE[was || 'psychosis'], ground = rgb(c[0]), dot = rgb(c[2]); if (tone !== toneTo) { tone = tone.map((v, i) => v + (toneTo[i] - v) * (1 - Math.exp(-dt * 7))); if (tone.every((v, i) => Math.abs(v - toneTo[i]) < .002)) tone = toneTo; } const f = [flood.x * dpr, flood.y * dpr, flood.r * dpr];
   gl.useProgram(dotsP.p); gl.uniform2f(dotsP.u.view, cv.width, cv.height); gl.uniform3fv(dotsP.u.flood, f); if (flood.r < 1.5 * Math.hypot(W, Hh)) face.draw(1, tone, NOHOLE);
   if (flood.r > 0) { gl.useProgram(floodP.p); gl.bindVertexArray(noVao); gl.uniform3fv(floodP.u.flood, f); gl.uniform1f(floodP.u.tall, cv.height); gl.uniform3fv(floodP.u.ground, ground); gl.drawArrays(gl.TRIANGLES, 0, 3); weave?.draw(-1, dot, hole); }
   if (bits.length) { gl.useProgram(dotsP.p); gl.bindVertexArray(bitVao); gl.bindBuffer(gl.ARRAY_BUFFER, bitBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(bits.flatMap(b => [b.x * dpr, b.y * dpr, b.r * dpr, 0])), gl.DYNAMIC_DRAW); gl.uniform1i(dotsP.u.loose, 1); gl.uniform3fv(dotsP.u.ink, open ? dot : tone); gl.drawArrays(gl.POINTS, 0, bits.length); }

@@ -6,7 +6,7 @@
 <title>Mann Pawar, as a page</title>
 <meta name="description" content="Mann Pawar, researcher in applied machine learning on behavioral data: modeling and supporting how people behave and decide, with interpretable models and human-AI collaboration.">
 <!--share-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237d0c14'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23e2e2e2'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%237d1d18'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23e6e0d6'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://mannpawar.github.io/read.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mann Pawar">
@@ -27,16 +27,16 @@
 /* The printed annual: one vertical axis at 42% of the page; text pages hang from it, colour pages carry one figure. */
 :root {
   color-scheme: light;
-  --bg: #e2e2e2;
-  --surface: #d6d6d6;
-  --ink: #7d0c14;
-  --muted: #7a4a4e;
-  --accent: #7d0c14;
-  --accent-ink: #e2e2e2;
-  --field: #7d0c14;
-  --field-ink: #e2e2e2;
-  --field-dim: #b04a52;
-  --field-2: #6a0a11;
+  --bg: #e6e0d6;
+  --surface: #dad3c4;
+  --ink: #7d1d18;
+  --muted: #73362e;
+  --accent: #7d1d18;
+  --accent-ink: #e6e0d6;
+  --field: #7d1d18;
+  --field-ink: #e6e0d6;
+  --field-dim: #c79588;
+  --field-2: #560b09;
 
   --display: "Instrument Serif", "Instrument Fallback", "Instrument Fallback Wide", serif;
   --text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -86,7 +86,7 @@ p { margin: 0; }
   transition: transform 160ms var(--ease-out), background-color 160ms ease;
 }
 .btn:active { transform: scale(0.97); }
-@media (hover: hover) and (pointer: fine) { .btn:hover { background: #5e0a10; } }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: #560b09; } }
 
 /* ---------- masthead ---------- */
 .topbar { display: grid; grid-template-columns: var(--cols); padding: 20px var(--m); align-items: center; }
@@ -149,7 +149,7 @@ p { margin: 0; }
 .field .btn { background: var(--field-ink); color: var(--field); }
 @media (hover: hover) and (pointer: fine) { .field .btn:hover { background: #ffffff; } }
 .field .btn.ghost { background: var(--field-2); color: var(--field-ink); }
-@media (hover: hover) and (pointer: fine) { .field .btn.ghost:hover { background: #520609; } }
+@media (hover: hover) and (pointer: fine) { .field .btn.ghost:hover { background: #560b09; } }
 .field .note { margin-top: 20px; font-size: var(--step-small); max-width: 60ch; }
 .field a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .gcs-steps { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: s; max-width: 34ch; }
@@ -165,7 +165,7 @@ p { margin: 0; }
 .seg label + label span { margin-left: 4px; }
 .seg input:checked + span { background: var(--field-ink); color: var(--field); }
 .seg input:focus-visible + span { outline: 3px solid var(--field-ink); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .seg input:not(:checked) + span:hover { background: #520609; } }
+@media (hover: hover) and (pointer: fine) { .seg input:not(:checked) + span:hover { background: #560b09; } }
 
 /* ---------- work ---------- */
 .figure { margin: 0; }
@@ -189,7 +189,7 @@ p { margin: 0; }
 .bars summary .when { margin-left: auto; font-weight: 400; font-size: var(--step-small); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bars summary .plus { flex: none; width: 18px; text-align: center; font-weight: 400; transition: transform 200ms var(--ease-out); }
 .bars details[open] .plus { transform: rotate(45deg); }
-@media (hover: hover) and (pointer: fine) { .bars summary:hover { background: #cdcdcd; } }
+@media (hover: hover) and (pointer: fine) { .bars summary:hover { background: #cfc6b7; } }
 .bars .panel { padding: 0 22px 26px; }
 .bars .sub { color: var(--muted); font-size: var(--step-small); margin-bottom: 14px; }
 .bars ul { margin: 0; padding: 0; list-style: none; }
@@ -214,7 +214,7 @@ p { margin: 0; }
 .contact h2 { font-family: var(--text); font-weight: 600; font-size: var(--step-lead); line-height: 1.2; letter-spacing: 0; }
 .contact ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; font-size: var(--step-lead); }
 .contact ul a { display: inline-block; padding: 4px 0; transition: color 160ms ease; }
-@media (hover: hover) and (pointer: fine) { .contact ul a:hover { color: #4a060b; } }
+@media (hover: hover) and (pointer: fine) { .contact ul a:hover { color: #560b09; } }
 .contact .city { margin-top: 18px; color: var(--muted); font-size: var(--step-small); }
 
 /* ---------- footer, the red close ---------- */
@@ -350,13 +350,13 @@ h2 + h3.group { margin-top: 36px; }
   .fcols .credit { grid-column: 1 / -1; }
 }
 /* ---------- the projects in their own colors, each with the pattern its network grew ---------- */
-.c-psychosis { --field: #7d0c14; --field-ink: #f0e4e4; }
-.c-hive { --field: #f2b632; --field-ink: #3a2205; }
-.c-grant { --field: #0e4a39; --field-ink: #e6f0e2; }
-.c-lackey { --field: #cfe1e6; --field-ink: #123c50; }
-.c-steam { --field: #17273f; --field-ink: #e4ecf5; }
-.c-valorant { --field: #211d1b; --field-ink: #f1ebdd; }
-.c-about { --field: #0b5560; --field-ink: #e6f4f2; }
+.c-psychosis { --field: #7d1d18; --field-ink: #e6e0d6; }
+.c-hive { --field: #dea32b; --field-ink: #2c0801; }
+.c-grant { --field: #37492d; --field-ink: #e6e0d6; }
+.c-lackey { --field: #b5bfbd; --field-ink: #081a3d; }
+.c-steam { --field: #172e4a; --field-ink: #e6e0d6; }
+.c-valorant { --field: #3a251a; --field-ink: #e6e0d6; }
+.c-about { --field: #304e5b; --field-ink: #e6e0d6; }
 .band, .tile, .tone { background: var(--field); color: var(--field-ink); }
 .band ::selection, .tile ::selection, .tone ::selection { background: var(--field-ink); color: var(--field); }
 .grown-tex { margin: 0; overflow: hidden; min-width: 0; }
@@ -412,7 +412,7 @@ h2 + h3.group { margin-top: 36px; }
 #work .grown-tex { height: 300px; }
 .causes { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: var(--step-small); max-width: 620px; }
 .causes li { display: grid; grid-template-columns: 1fr auto; font-variant-numeric: tabular-nums; }
-.causes i { grid-column: 1 / -1; height: 14px; width: var(--w); margin-top: 6px; background: #86a9cc; transform-origin: left; }
+.causes i { grid-column: 1 / -1; height: 14px; width: var(--w); margin-top: 6px; background: #788f9d; transform-origin: left; }
 .tone { margin-top: 0; padding-block: 0; }
 .tone .plates-note { margin: 0; padding: 14px var(--m) 0; }
 .tone .about { padding-block: 88px 128px; row-gap: 88px; }
@@ -458,6 +458,24 @@ h2 + h3.group { margin-top: 36px; }
   .tone .plainlist.two { grid-template-columns: 1fr; gap: 18px; }
 }
 @media (max-width: 480px) { .moves { grid-template-columns: 1fr; } }
+/* ---------- one cloth: every color is mixed from three dyes (madder, weld, indigo) on the same wool,
+   and each section's thread runs a little way into the next ---------- */
+.band, .tile, .aside, .contact, footer, #grant-central, #work { position: relative; }
+.band::after, .tile::after, .aside::after, .contact::after, footer::after, #grant-central::after, #work::after {
+  content: ""; position: absolute; z-index: 2; top: -3px; left: 0; right: 0; height: 90px; pointer-events: none;
+  background: var(--above, var(--bg)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='90'%3E%3Ccircle cx='8' cy='4' r='10.5'/%3E%3Ccircle cx='0' cy='19' r='8.2'/%3E%3Ccircle cx='16' cy='19' r='8.2'/%3E%3Ccircle cx='8' cy='34' r='6.2'/%3E%3Ccircle cx='0' cy='49' r='4.4'/%3E%3Ccircle cx='16' cy='49' r='4.4'/%3E%3Ccircle cx='8' cy='64' r='2.9'/%3E%3Ccircle cx='0' cy='79' r='1.6'/%3E%3Ccircle cx='16' cy='79' r='1.6'/%3E%3C/svg%3E") repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='90'%3E%3Ccircle cx='8' cy='4' r='10.5'/%3E%3Ccircle cx='0' cy='19' r='8.2'/%3E%3Ccircle cx='16' cy='19' r='8.2'/%3E%3Ccircle cx='8' cy='34' r='6.2'/%3E%3Ccircle cx='0' cy='49' r='4.4'/%3E%3Ccircle cx='16' cy='49' r='4.4'/%3E%3Ccircle cx='8' cy='64' r='2.9'/%3E%3Ccircle cx='0' cy='79' r='1.6'/%3E%3Ccircle cx='16' cy='79' r='1.6'/%3E%3C/svg%3E") repeat-x; }
+#hive { --above: #7d1d18; }
+#grant-central { --above: #dea32b; }
+#grant-central .band::after { content: none; }
+#work { --above: #37492d; }
+#valorant { --above: linear-gradient(90deg, #b5bfbd 42%, #172e4a 42%); }
+.aside { --above: #3a251a; padding-block: 120px 56px; }
+.contact { --above: #304e5b; }
+#grant-central .txt { padding-top: 136px; }
+footer { padding-top: 136px; }
+.mosaic { background: var(--bg); }
+.mosaic .ph { mix-blend-mode: multiply; }
+@media (max-width: 760px) { #steam { --above: #b5bfbd; } #valorant { --above: #172e4a; } #work { padding-top: 128px; } #grant-central .txt { padding-top: 120px; } }
 </style>
 </head>
 <body>
@@ -809,7 +827,7 @@ h2 + h3.group { margin-top: 36px; }
   onView([...document.querySelectorAll('.intro .facts b, .entry .side .fig, .figure .big')], countUp);
 
   /* ---------- red panels fold open from the axis ---------- */
-  const panels = [...document.querySelectorAll('footer')];
+  const panels = [];
   if (!reduce) {
     panels.forEach(p => p.classList.add('fold'));
     onView(panels, p => p.classList.add('open'), '0px 0px -12% 0px');
