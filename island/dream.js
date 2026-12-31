@@ -33,13 +33,16 @@ void main(){ ivec2 q=ivec2(gl_FragCoord.xy); int h=src.y*up, g=q.y/h; q.y-=g*h; 
 const hex = s => 'vec3(' + [0, 2, 4].map(i => (parseInt(s.slice(i, i + 2), 16) / 255).toFixed(3)).join() + ')', list = (n, a) => `const vec3 ${n}[${a.length}]=vec3[${a.length}](${a.map(hex).join()});`;
 const PAINT = `#version 300 es
 precision highp float; precision highp int; uniform highp sampler2D s; uniform vec2 org; uniform float scale,high,wipe; uniform int now,was; out vec4 o;
-${list('HEAT', ['06051a', '2c0b57', '6a176e', 'a82e5f', 'dd513a', 'f98e09', 'f9c932', 'fcffa4'])}
-${list('KIND', ['1d2b64', '2a3c82', '3b4a9c', '2f55d4', '7f8fd9', '8ea2ff', '1fa37a', 'ff4d6d', 'ffd23f', '00c2a8', 'ff8c42', 'b8f04a', 'f15bd6', 'ffffff', 'ffb000', 'ff7a59', 'c3b5fd', '7dd3fc', 'fff1a8', '0a0618'])}
+${list('HEAT', ['051027', '2a1f2c', '6f2523', '932e16', 'a74317', 'c76d20', 'ddab46', 'e5d8b2'])}
+${list('KIND', ['172e4a', '28415b', '44553f', '476a8c', '887f58', '9e8a62', '545d2a', 'e6e0d6', 'ab6a30', '912b25', 'ab451c', 'd0bf98', 'a2b2b8', '8c926e', 'dea32b', 'cc9b8e', '8c8577', 'b05616', 'e5d9b8', '010104'])}
+vec3 dye(vec3 d){ return pow(vec3(0.7913,0.7454,0.6724)*pow(vec3(0.4084,0.0311,0.0238),vec3(d.x))*pow(vec3(0.9325,0.5116,0.0330),vec3(d.y))*pow(vec3(0.0293,0.1049,0.2997),vec3(d.z)),vec3(1./2.2)); }
 vec3 heat(float v){ v=clamp(v,0.,1.)*7.; int i=min(int(v),6); return mix(HEAT[i],HEAT[i+1],v-float(i)); }
 vec3 colour(int k,vec4 a,vec4 e,int mode){ vec3 n=normalize(a.xyz+1e-5); float near=clamp(a.w,0.,1.),shade=clamp(e.x,0.,1.),dark=smoothstep(.3,.7,e.y),lit=max(0.,dot(n,normalize(vec3(.35,.62,.7)))); bool thing=k>=6; vec3 c;
-  if(mode==0){ vec3 sky=${hex('d9dcf7')}; if(k==0) return sky; if(k==1) return ${hex('b9bfee')}; c=n*.5+.5; if(k==3) c=${hex('9fdcdc')}; if(k==2||k==4) c=c*.3+vec3(.70,.63,.63); if(k==5) c=c*.5+vec3(.37,.355,.42); c*=(1.-.72*dark)*(.84+.16*shade); return mix(sky,c,clamp(near*5.,0.,1.)); }
-  if(mode==1){ if(k==0) return heat(.0); if(k==1) return ${hex('170a3a')}; c=heat(near*.94+.02+(k==5?.05:0.)-.07*dark); if(thing) return c*(.80+.26*lit); float x=near*22.,g=fwidth(x),l=abs(x-floor(x+.5)); if(g<.6) c*=1.-.3*(1.-smoothstep(.0,1.,(l-.03)/max(g,1e-3)))*(1.-smoothstep(.3,.6,g)); return c; }
-  c=KIND[k]; if(k==19) return mix(vec3(1.,.55,.2),vec3(.04,.02,.09),dark); return thing?c*(1.-.6*dark)*(.86+.14*lit):c*(.84+.16*shade); }
+  if(mode==0){ vec3 sky=${hex('d8d6cb')}; if(k==0) return sky; if(k==1) return ${hex('a6aeaa')}; // three dyes on one wool: what faces you takes madder, what faces up takes weld, what faces aside takes indigo
+    vec3 d=vec3(.16+.62*max(n.z,0.),.12+.95*max(n.y,0.),.04+.62*max(n.x,0.)+.20*max(-n.x,0.)); if(k==2) d=vec3(.03,.34,.3); if(k==3) d=vec3(0.,.04,.36); if(k==4) d=vec3(.04,.26,.03); if(k==5) d=vec3(.08,.2,.08);
+    d+=vec3(.55,.5,.85)*dark; d*=1.18-.18*shade; c=dye(d); return mix(sky,c,clamp(near*5.,0.,1.)); }
+  if(mode==1){ if(k==0) return heat(.0); if(k==1) return ${hex('11182b')}; c=heat(near*.94+.02+(k==5?.05:0.)-.07*dark); if(thing) return c*(.80+.26*lit); float x=near*22.,g=fwidth(x),l=abs(x-floor(x+.5)); if(g<.6) c*=1.-.3*(1.-smoothstep(.0,1.,(l-.03)/max(g,1e-3)))*(1.-smoothstep(.3,.6,g)); return c; }
+  c=KIND[k]; if(k==19) return mix(${hex('dea32b')},${hex('010104')},dark); return thing?c*(1.-.6*dark)*(.86+.14*lit):c*(.84+.16*shade); }
 void main(){ vec2 px=vec2(gl_FragCoord.x,high-gl_FragCoord.y),uv=(px-org)/scale; float above=clamp(1.-uv.y/14.,0.,1.); if(org.y<1.) above=0.; uv=clamp(uv,vec2(.5),vec2(${GW - .5},${GH - .5}));
   vec2 q=uv-.5,f=fract(q); ivec2 b=ivec2(q); vec4 S[5]=vec4[5](vec4(0),vec4(0),vec4(0),vec4(0),vec4(0)),L[20],A[4],E[4]; float W[4],M[4];
   for(int i=0;i<4;i++){ ivec2 c=min(b+ivec2(i&1,i>>1),ivec2(${GW - 1},${GH - 1})); W[i]=((i&1)==1?f.x:1.-f.x)*((i>>1)==1?f.y:1.-f.y); M[i]=-1e9; for(int t=0;t<5;t++){ vec4 l=texelFetch(s,ivec2(c.x,c.y+t*${GH}),0); L[i*5+t]=l; S[t]+=l*W[i]; M[i]=max(M[i],max(max(l.x,l.y),max(l.z,l.w))); } A[i]=texelFetch(s,ivec2(c.x,c.y+5*${GH}),0); E[i]=texelFetch(s,ivec2(c.x,c.y+6*${GH}),0); }
