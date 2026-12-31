@@ -53,6 +53,16 @@ HIVE MIND's screen opens "Think with a swarm" (`swarm.js`, `swarm.css`): 49 simu
 the visitor, who can set how often their hunches are right. The rules are in `swarm-sim.js`. It is a simplified model, not the commercial
 Swarm AI algorithm or any study's method. Its chart is measured by `node training/swarm-curve.mjs 6000 760 640`: the swarm does no better
 than a show of hands. Nothing is stored or sent.
+
+## Ideas and methods
+
+These inspired the site. No code was taken from them.
+
+- Portrait: [Growing Neural Cellular Automata](https://distill.pub/2020/growing-ca/), Mordvintsev, Randazzo, Niklasson and Levin, Distill, 2020 ([code](https://github.com/distillpub/post--growing-ca))
+- Project backgrounds: [Self-Organising Textures](https://distill.pub/selforg/2021/textures/), Niklasson, Mordvintsev, Randazzo and Levin, Distill, 2021 ([code](https://github.com/distillpub/post--selforg-textures))
+- Island: [neural-simulators](https://github.com/JordyKieto/neural-simulators), [tiny-world-model](https://github.com/ayush29feb/tiny-world-model), [tinywmcraft](https://github.com/Maharishiva/tinywmcraft), [pacworld](https://github.com/Sudish30/pacworld), and [World Models](https://worldmodels.github.io/), Ha and Schmidhuber, 2018
+- Looking inside the island's memory: [grid_and_place](https://github.com/grasp-lyrl/grid_and_place) and [grid-pattern-formation](https://github.com/ganguli-lab/grid-pattern-formation)
+
 ## Picture credits
 
 - Wren Building and Lord Botetourt statue, c. 1905–1926, postcard by Louis Kaufman & Sons, public domain (Wikimedia Commons)
