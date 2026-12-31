@@ -1,4 +1,5 @@
-:root { color-scheme: light; --pale: #e2e2e2; --wine: #7d0c14; --display: "Instrument Serif", Georgia, serif;
+@property --wine { syntax: "<color>"; inherits: true; initial-value: #7d0c14; }
+:root { transition: --wine 420ms ease; color-scheme: light; --pale: #e2e2e2; --wine: #7d0c14; --display: "Instrument Serif", Georgia, serif;
   /* the swarm's tokens, shared with read.html */
   --bg: #e2e2e2; --ink: #7d0c14; --accent: #7d0c14; --accent-ink: #e2e2e2; --field: #7d0c14; --field-ink: #e2e2e2; --field-2: #6a0a11; --text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); --step-head: clamp(2.75rem, 1.6rem + 3.6vw, 5rem); --m: clamp(20px, 2.4vw, 40px); --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
@@ -17,7 +18,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 button { font-family: inherit; font-size: 16px; font-weight: 600; padding: 11px 18px; border: 0; background: var(--wine); color: var(--pale); cursor: pointer; pointer-events: auto; }
 article { position: fixed; left: 0; top: 0; pointer-events: none; width: min(50vw, 720px); height: 100%; padding: clamp(24px, 3.4vw, 52px); color: var(--pale); display: flex; flex-direction: column; overflow: auto; visibility: hidden; opacity: 0; }
 article h2 { font: 400 clamp(52px, 6.4vw, 108px)/.88 var(--display); letter-spacing: -.02em; outline: none; }
-article .role { margin-top: 20px; font-weight: 600; } article .lede { margin-top: 24px; font: 400 clamp(27px, 2.5vw, 40px)/1.06 var(--display); text-wrap: balance; } article .p { margin-top: 14px; max-width: 34em; }
+article h2:focus-visible, #swarm h2:focus-visible { outline: none; } article .role { margin-top: 20px; font-weight: 600; } article .lede { margin-top: 24px; font: 400 clamp(27px, 2.5vw, 40px)/1.06 var(--display); text-wrap: balance; } article .p { margin-top: 14px; max-width: 34em; }
 .figs { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 28px; } .figs b { display: block; font: 400 clamp(48px, 5vw, 84px)/.9 var(--display); letter-spacing: -.02em; }
 .end { margin-top: auto; padding-top: 24px; font-size: 1rem; } .after { font-size: 15px; } article > * { pointer-events: auto; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; flex: none; } .back, .try { background: var(--pale); color: var(--wine); } .try { font-size: 16px; font-weight: 600; line-height: normal; padding: 11px 18px; text-decoration: none; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; } .links a { pointer-events: auto; padding: 8px 0; } .links .again { padding: 8px 0; background: none; color: inherit; font-size: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: .18em; }
@@ -26,9 +27,9 @@ article .role { margin-top: 20px; font-weight: 600; } article .lede { margin-top
 @media (min-width: 761px) and (max-height: 800px) { nav { grid-template-columns: auto auto; justify-content: start; column-gap: 24px; } }
 @media (max-width: 760px) {
   body { font-size: 16px; } .home { justify-content: flex-start; gap: 12px; padding: 18px; } h1 { font-size: 21vw; margin-bottom: 12px; } .lead { font-size: 15px; line-height: 1.4; } nav { grid-template-columns: 1fr 1fr; gap: 4px 18px; } nav a { font-size: 22px; padding-block: 4px; } .foot { order: 3; gap: 6px; } .foot > div { max-width: none; } .links { gap: 4px 18px; font-size: 15px; } .by { font-size: 13px; margin-top: 4px; } .say { min-height: 2.9em; font-size: 15px; } .links .isle { font-size: 15px; padding: 10px 14px; }
-  article { width: 100%; height: auto; max-height: 74%; padding: 18px 18px 22px; } article h2 { font-size: 13vw; } article .role, article .p { margin-top: 10px; } article .lede { margin-top: 12px; font-size: 25px; } .figs { margin-top: 16px; } .end { padding-top: 14px; }
+  article { width: 100%; height: auto; max-height: 80%; padding: 18px 18px 0; } .acts { position: sticky; bottom: 0; margin-top: 6px; padding: 12px 0 14px; background: var(--wine); } .back, .try { font-size: 15px; padding: 10px 13px; } article h2 { font-size: 13vw; } article .role, article .p { margin-top: 10px; } article .lede { margin-top: 12px; font-size: 25px; } .figs { margin-top: 16px; } .end { padding-top: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .home, article, .in .home, .in article { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :root, .home, article, .in .home, .in article { transition: none; } }
 
 /* the swarm opens over the HIVE MIND screen and scrolls by itself */
 #swarm { display: none; } .sw #swarm { display: block; position: fixed; inset: 0; overflow: auto; background: var(--field); color: var(--field-ink); font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); }
